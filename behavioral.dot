@@ -1,0 +1,35 @@
+digraph "full_adder_behavioral" {
+label="full_adder_behavioral";
+rankdir="LR";
+remincross=true;
+n1 [ shape=octagon, label="cout", color="black", fontcolor="black"];
+n2 [ shape=octagon, label="sum", color="black", fontcolor="black"];
+n3 [ shape=octagon, label="cin", color="black", fontcolor="black"];
+n4 [ shape=octagon, label="b", color="black", fontcolor="black"];
+n5 [ shape=octagon, label="a", color="black", fontcolor="black"];
+{ rank="source"; n3; n4; n5;}
+{ rank="sink"; n1; n2;}
+v0 [ label="16'1110100110010100" ];
+v1 [ label="0" ];
+c8 [ shape=record, label="{{<p6> ADDR|<p7> DATA}|$5\n$meminit|{}}",  ];
+v4 [ label="1'0" ];
+v5 [ label="1'0" ];
+v6 [ label="1'1" ];
+v7 [ label="1'x" ];
+c13 [ shape=record, label="{{<p6> ADDR|<p9> ARST|<p10> CLK|<p11> EN|<p12> SRST}|$4\n$memrd_v2|{<p7> DATA}}",  ];
+x2 [ shape=record, style=rounded, label="<s1> 1:1 - 0:0 |<s0> 0:0 - 0:0 ", colorscheme="dark28", color="8", fontcolor="8" ];
+c13:p7:e -> x2:w [arrowhead=odiamond, arrowtail=odiamond, dir=both, colorscheme="dark28", color="5", fontcolor="5", style="setlinewidth(3)", label=""];
+x3 [ shape=record, style=rounded, label="<s2> 0:0 - 2:2 |<s1> 0:0 - 1:1 |<s0> 0:0 - 0:0 ", colorscheme="dark28", color="5", fontcolor="5" ];
+x3:e -> c13:p6:w [arrowhead=odiamond, arrowtail=odiamond, dir=both, colorscheme="dark28", color="1", fontcolor="1", style="setlinewidth(3)", label=""];
+x2:s1:e -> n1:w [colorscheme="dark28", color="1", fontcolor="1", label=""];
+x2:s0:e -> n2:w [colorscheme="dark28", color="3", fontcolor="3", label=""];
+n3:e -> x3:s0:w [colorscheme="dark28", color="4", fontcolor="4", label=""];
+n4:e -> x3:s1:w [colorscheme="dark28", color="4", fontcolor="4", label=""];
+n5:e -> x3:s2:w [colorscheme="dark28", color="3", fontcolor="3", label=""];
+v0:e -> c8:p7:w [colorscheme="dark28", color="2", fontcolor="2", style="setlinewidth(3)", label=""];
+v1:e -> c8:p6:w [colorscheme="dark28", color="1", fontcolor="1", style="setlinewidth(3)", label=""];
+v4:e -> c13:p12:w [colorscheme="dark28", color="1", fontcolor="1", label=""];
+v5:e -> c13:p9:w [colorscheme="dark28", color="6", fontcolor="6", label=""];
+v6:e -> c13:p11:w [colorscheme="dark28", color="6", fontcolor="6", label=""];
+v7:e -> c13:p10:w [colorscheme="dark28", color="2", fontcolor="2", label=""];
+}
